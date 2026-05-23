@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meyre Electronics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--surface:#12151c;--card:#181c26;
+  --accent:#f0a500;--accent2:#ff5c2b;--text:#e8eaf0;
+  --muted:#7a8299;--border:#252a38;--green:#2ecc71;
+  --red:#e74c3c;--blue:#3498db;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(10,12,16,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:62px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:3px;color:var(--accent);}
+.logo span{color:var(--accent2);}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-right{display:flex;gap:.8rem;align-items:center;}
+.nav-btn{padding:.4rem 1rem;border-radius:6px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .2s;}
+.btn-admin{background:var(--surface);color:var(--muted);border:1px solid var(--border);}
+.btn-admin:hover{border-color:var(--accent);color:var(--accent);}
+.btn-order{background:var(--accent);color:#000;}
+.btn-order:hover{background:#ffc233;}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(240,165,0,.13) 0%,transparent 70%),radial-gradient(ellipse 40% 30% at 85% 85%,rgba(255,92,43,.1) 0%,transparent 70%);}
+.hero-tag{display:inline-block;background:rgba(240,165,0,.12);border:1px solid rgba(240,165,0,.3);color:var(--accent);font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:2px;padding:.35rem 1rem;border-radius:50px;margin-bottom:1.4rem;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,11vw,8.5rem);line-height:.9;letter-spacing:4px;color:var(--text);}
+.hero h1 .hl{color:var(--accent);}
+.hero-sub{margin-top:1.4rem;font-size:1.05rem;color:var(--muted);max-width:500px;line-height:1.7;}
+.hero-badges{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;}
+.badge{background:var(--card);border:1px solid var(--border);padding:.4rem 1rem;border-radius:50px;font-size:.8rem;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:.45rem;}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+.hero-cta{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.hbtn{padding:.75rem 2rem;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-block;}
+.hbtn-main{background:var(--accent);color:#000;}
+.hbtn-main:hover{background:#ffc233;transform:translateY(-2px);}
+.hbtn-sec{background:transparent;color:var(--text);border:1px solid var(--border);}
+.hbtn-sec:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── SECTION ── */
+.section{padding:4.5rem 2rem;max-width:1280px;margin:0 auto;}
+.sec-label{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:.6rem;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:2px;line-height:1;margin-bottom:2.5rem;}
+
+/* ── PRODUCT GRID ── */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem;}
+.prod-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.5);}
+.prod-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;background:var(--surface);position:relative;}
+.pbadge{position:absolute;top:.7rem;left:.7rem;font-size:.65rem;font-weight:700;padding:.22rem .55rem;border-radius:50px;letter-spacing:.5px;}
+.pbadge.deal{background:var(--accent);color:#000;}
+.pbadge.new{background:var(--green);color:#000;}
+.pbadge.hot{background:var(--accent2);color:#fff;}
+.prod-body{padding:1.1rem;}
+.prod-brand{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:.25rem;}
+.prod-name{font-weight:600;font-size:.93rem;margin-bottom:.4rem;line-height:1.4;}
+.prod-specs{font-size:.78rem;color:var(--muted);margin-bottom:.9rem;line-height:1.5;}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;}
+.prod-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:1px;color:var(--accent);}
+.out-of-stock{color:var(--red);font-size:.75rem;font-weight:700;}
+.buy-btn{background:var(--accent);color:#000;border:none;border-radius:7px;padding:.45rem 1rem;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .2s;}
+.buy-btn:hover{background:#ffc233;transform:scale(1.05);}
+.buy-btn:disabled{background:var(--muted);cursor:not-allowed;transform:none;}
+
+/* ── CATEGORIES ── */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:3rem;}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.cat-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.cat-icon{font-size:2.8rem;margin-bottom:.8rem;}
+.cat-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;}
+.cat-desc{color:var(--muted);font-size:.85rem;margin-top:.35rem;line-height:1.5;}
+.cat-count{margin-top:.8rem;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--accent);}
+
+/* ── ORDER MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;backdrop-filter:blur(6px);align-items:center;justify-content:center;}
+.overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.2rem;width:min(520px,95vw);max-height:90vh;overflow-y:auto;position:relative;}
+.modal h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;margin-bottom:.4rem;}
+.modal-sub{color:var(--muted);font-size:.88rem;margin-bottom:1.8rem;}
+.close-btn{position:absolute;top:1rem;right:1rem;background:var(--surface);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.close-btn:hover{color:var(--text);border-color:var(--accent);}
+.form-group{margin-bottom:1.1rem;}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;letter-spacing:.5px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.65rem .9rem;font-size:.9rem;font-family:'DM Sans',sans-serif;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);}
+.form-group textarea{resize:vertical;min-height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{width:100%;padding:.85rem;background:var(--accent);color:#000;border:none;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:.5rem;transition:all .2s;}
+.submit-btn:hover{background:#ffc233;}
+.selected-product{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center;}
+.selected-product .sp-name{font-weight:600;font-size:.92rem;}
+.selected-product .sp-price{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--accent);}
+
+/* ── SUCCESS ── */
+.success-box{text-align:center;padding:2rem;}
+.success-icon{font-size:4rem;margin-bottom:1rem;}
+.success-box h3{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:2px;color:var(--green);margin-bottom:.5rem;}
+.success-box p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:360px;margin:0 auto 1.5rem;}
+.order-ref{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.7rem 1.2rem;font-family:'Space Mono',monospace;font-size:.85rem;color:var(--accent);display:inline-block;margin-bottom:1.5rem;}
+
+/* ── ADMIN ── */
+.admin-page{background:var(--bg);min-height:100vh;}
+.admin-login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.5rem;width:min(400px,100%);}
+.login-box h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:3px;color:var(--accent);margin-bottom:.4rem;}
+.login-box p{color:var(--muted);font-size:.88rem;margin-bottom:2rem;}
+.admin-main{padding:2rem;}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border);}
+.admin-header h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--accent);}
+.logout-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:.4rem 1rem;border-radius:6px;cursor:pointer;font-size:.82rem;transition:all .2s;}
+.logout-btn:hover{border-color:var(--red);color:var(--red);}
+.admin-tabs{display:flex;gap:.6rem;margin-bottom:2rem;}
+.atab{padding:.5rem 1.2rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.85rem;cursor:pointer;transition:all .2s;}
+.atab.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700;}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:1px;color:var(--accent);}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+
+/* Product admin */
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.admin-toolbar h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;}
+.add-btn{background:var(--green);color:#000;border:none;border-radius:7px;padding:.5rem 1.1rem;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;}
+.add-btn:hover{background:#27ae60;}
+.prod-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.prod-table th{text-align:left;padding:.7rem 1rem;border-bottom:1px solid var(--border);color:var(--muted);font-size:.75rem;letter-spacing:.5px;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.prod-table td{padding:.75rem 1rem;border-bottom:1px solid rgba(37,42,56,.5);vertical-align:middle;}
+.prod-table tr:hover td{background:rgba(255,255,255,.02);}
+.tbl-brand{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent);}
+.tbl-price{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent);}
+.tbl-actions{display:flex;gap:.5rem;}
+.edit-btn{background:var(--blue);color:#fff;border:none;border-radius:5px;padding:.3rem .7rem;font-size:.75rem;cursor:pointer;}
+.del-btn{background:var(--red);color:#fff;border:none;border-radius:5px;padding:.3rem .7rem;font-size:.75rem;cursor:pointer;}
+.stock-badge{display:inline-block;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700;}
+.stock-in{background:rgba(46,204,113,.15);color:var(--green);}
+.stock-out{background:rgba(231,76,60,.15);color:var(--red);}
+
+/* Orders table */
+.orders-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.orders-table th{text-align:left;padding:.7rem 1rem;border-bottom:1px solid var(--border);color:var(--muted);font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.orders-table td{padding:.75rem 1rem;border-bottom:1px solid rgba(37,42,56,.5);vertical-align:middle;}
+.orders-table tr:hover td{background:rgba(255,255,255,.02);}
+.status-badge{display:inline-block;padding:.25rem .7rem;border-radius:50px;font-size:.7rem;font-weight:700;}
+.status-new{background:rgba(52,152,219,.15);color:var(--blue);}
+.status-processing{background:rgba(240,165,0,.15);color:var(--accent);}
+.status-done{background:rgba(46,204,113,.15);color:var(--green);}
+.status-select{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:5px;padding:.25rem .5rem;font-size:.75rem;cursor:pointer;}
+
+/* Brands */
+.brands-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.8rem;}
+.brands-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:1.5rem;}
+.brand-pill{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--muted);transition:color .2s;cursor:default;}
+.brand-pill:hover{color:var(--accent);}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;text-align:center;}
+.why-icon{font-size:2.2rem;margin-bottom:.8rem;}
+.why-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem;}
+.why-text{font-size:.82rem;color:var(--muted);line-height:1.5;}
+
+/* Contact */
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+.contact-info h2{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:2px;margin-bottom:1.2rem;}
+.contact-row{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.9rem;}
+.contact-icon{font-size:1.2rem;}
+.contact-txt{font-size:.87rem;color:var(--muted);line-height:1.5;}
+.contact-txt strong{color:var(--text);display:block;}
+.contact-cta{display:flex;flex-direction:column;gap:.9rem;}
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem 1.4rem;border-radius:9px;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;border:none;transition:all .2s;}
+.cta-btn:hover{transform:translateY(-2px);}
+.cta-wa{background:#25d366;color:#000;}
+.cta-call{background:var(--accent);color:#000;}
+.cta-email{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+
+/* Footer */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:1.8rem 2rem;text-align:center;font-size:.8rem;color:var(--muted);}
+footer .logo-sm{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;color:var(--accent);margin-bottom:.4rem;display:block;}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--green);color:#000;padding:.8rem 1.5rem;border-radius:10px;font-weight:700;font-size:.88rem;z-index:9999;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.error{background:var(--red);color:#fff;}
+
+/* Filter tabs */
+.filter-tabs{display:flex;gap:.5rem;margin-bottom:1.8rem;flex-wrap:wrap;}
+.tab{padding:.4rem 1rem;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.82rem;cursor:pointer;transition:all .2s;}
+.tab.active,.tab:hover{background:var(--accent);border-color:var(--accent);color:#000;}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .cats,.why-grid{grid-template-columns:1fr 1fr;}
+  .contact-box{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:580px){
+  .cats{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  nav{padding:0 1rem;}
+  .section{padding:3rem 1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════ SHOP PAGE ════════════════ -->
+<div class="page active" id="page-shop">
+<nav>
+  <div class="logo">Meyre<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#laptops">Laptops</a></li>
+    <li><a href="#monitors">Monitors</a></li>
+    <li><a href="#printers">Printers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn btn-admin" onclick="showPage('page-admin')">🔒 Admin</button>
+    <button class="nav-btn btn-order" onclick="openOrderModal()">📦 Place Order</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">🇰🇪 NAIROBI'S TECH STORE</div>
+    <h1>MEYRE<br><span class="hl">ELECTRONICS</span></h1>
+    <p class="hero-sub">Premium laptops, monitors & printers — Canon and Epson. Trusted across Nairobi.</p>
+    <div class="hero-badges">
+      <div class="badge"><span class="bdot"></span> In Stock Now</div>
+      <div class="badge"><span class="bdot"></span> Warranty Included</div>
+      <div class="badge"><span class="bdot"></span> M-Pesa Accepted</div>
+      <div class="badge"><span class="bdot"></span> Delivery Available</div>
+    </div>
+    <div class="hero-cta">
+      <a href="#shop-section" class="hbtn hbtn-main">Shop Now</a>
+      <a href="#contact" class="hbtn hbtn-sec">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="section reveal" id="shop-section">
+  <p class="sec-label">// What We Sell</p>
+  <h2 class="sec-title">SHOP BY CATEGORY</h2>
+  <div class="cats">
+    <div class="cat-card" onclick="document.getElementById('laptops').scrollIntoView({behavior:'smooth'})">
+      <div class="cat-icon">💻</div>
+      <div class="cat-name">Laptops</div>
+      <div class="cat-desc">Business & student laptops. All price ranges.</div>
+      <div class="cat-count" id="cat-count-laptop">→ Loading...</div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('monitors').scrollIntoView({behavior:'smooth'})">
+      <div class="cat-icon">🖥️</div>
+      <div class="cat-name">Monitors</div>
+      <div class="cat-desc">Full HD & 4K displays for work and home.</div>
+      <div class="cat-count" id="cat-count-monitor">→ Loading...</div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('printers').scrollIntoView({behavior:'smooth'})">
+      <div class="cat-icon">🖨️</div>
+      <div class="cat-name">Printers</div>
+      <div class="cat-desc">Canon & Epson inkjet and laser printers.</div>
+      <div class="cat-count" id="cat-count-printer">→ Loading...</div>
+    </div>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<div class="brands-bar reveal">
+  <div class="brands-inner">
+    <div class="brand-pill">CANON</div><div class="brand-pill">EPSON</div>
+    <div class="brand-pill">DELL</div><div class="brand-pill">HP</div>
+    <div class="brand-pill">LENOVO</div><div class="brand-pill">SAMSUNG</div>
+    <div class="brand-pill">LG</div>
+  </div>
+</div>
+
+<!-- LAPTOPS -->
+<div class="section reveal" id="laptops">
+  <p class="sec-label">// Category 01</p>
+  <h2 class="sec-title">LAPTOPS</h2>
+  <div class="products" id="grid-laptop"></div>
+</div>
+
+<!-- MONITORS -->
+<div class="section reveal" id="monitors">
+  <p class="sec-label">// Category 02</p>
+  <h2 class="sec-title">MONITORS</h2>
+  <div class="products" id="grid-monitor"></div>
+</div>
+
+<!-- PRINTERS -->
+<div class="section reveal" id="printers">
+  <p class="sec-label">// Category 03</p>
+  <h2 class="sec-title">PRINTERS</h2>
+  <div class="filter-tabs" id="printer-tabs">
+    <button class="tab active" onclick="filterPrinters('all',this)">All</button>
+    <button class="tab" onclick="filterPrinters('canon',this)">Canon</button>
+    <button class="tab" onclick="filterPrinters('epson',this)">Epson</button>
+    <button class="tab" onclick="filterPrinters('inkjet',this)">Inkjet</button>
+    <button class="tab" onclick="filterPrinters('laser',this)">Laser</button>
+  </div>
+  <div class="products" id="grid-printer"></div>
+</div>
+
+<!-- WHY US -->
+<div class="section reveal">
+  <p class="sec-label">// Why Choose Us</p>
+  <h2 class="sec-title">MEYRE PROMISE</h2>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🛡️</div><div class="why-title">Genuine Products</div><div class="why-text">100% original with full manufacturer warranty. No counterfeits.</div></div>
+    <div class="why-card"><div class="why-icon">📦</div><div class="why-title">Fast Delivery</div><div class="why-text">Same-day delivery within Nairobi. Next-day delivery across Kenya.</div></div>
+    <div class="why-card"><div class="why-icon">📱</div><div class="why-title">M-Pesa & Card</div><div class="why-text">Pay via M-Pesa, bank transfer, Visa or cash. Flexible for all.</div></div>
+    <div class="why-card"><div class="why-icon">🔧</div><div class="why-title">After-Sales Support</div><div class="why-text">Tech support, printer ink refills, and setup assistance.</div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section reveal" id="contact">
+  <p class="sec-label">// Get In Touch</p>
+  <h2 class="sec-title">VISIT OR CONTACT US</h2>
+  <div class="contact-box">
+    <div class="contact-info">
+      <h2>MEYRE ELECTRONICS</h2>
+      <div class="contact-row"><div class="contact-icon">📍</div><div class="contact-txt"><strong>Location</strong>Nairobi CBD, Kenya<br>Delivery across Nairobi</div></div>
+      <div class="contact-row"><div class="contact-icon">📞</div><div class="contact-txt"><strong>Phone / WhatsApp</strong>+254 799 307 756</div></div>
+      <div class="contact-row"><div class="contact-icon">📧</div><div class="contact-txt"><strong>Email</strong>mohamedmakaran120@gmail.com</div></div>
+      <div class="contact-row"><div class="contact-icon">🕐</div><div class="contact-txt"><strong>Hours</strong>Mon – Sat: 8:00 AM – 7:00 PM<br>Sun: 10:00 AM – 4:00 PM</div></div>
+    </div>
+    <div class="contact-cta">
+      <a href="https://wa.me/254799307756?text=Hello+Meyre+Electronics!+I'm+interested+in+your+products." class="cta-btn cta-wa" target="_blank">💬 Chat on WhatsApp</a>
+      <a href="tel:+254799307756" class="cta-btn cta-call">📞 Call Us Now</a>
+      <a href="mailto:mohamedmakaran120@gmail.com" class="cta-btn cta-email">📧 Send an Email</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="logo-sm">MEYRE.</span>
+  <p>© 2025 Meyre Electronics – Nairobi, Kenya. All rights reserved.</p>
+  <p style="margin-top:.3rem;">Laptops • Monitors • Canon Printers • Epson Printers</p>
+</footer>
+</div><!-- end shop page -->
+
+<!-- ════════════════ ORDER MODAL ════════════════ -->
+<div class="overlay" id="order-overlay">
+  <div class="modal">
+    <button class="close-btn" onclick="closeOrderModal()">✕</button>
+    <div id="order-form-wrap">
+      <h3>PLACE ORDER</h3>
+      <p class="modal-sub">Fill in your details and we'll contact you to confirm.</p>
+      <div class="selected-product" id="selected-product-box" style="display:none">
+        <div>
+          <div class="prod-brand" id="sp-brand"></div>
+          <div class="sp-name" id="sp-name"></div>
+        </div>
+        <div class="sp-price" id="sp-price"></div>
+      </div>
+      <div class="form-group">
+        <label>PRODUCT</label>
+        <select id="order-product">
+          <option value="">— Select a product —</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>YOUR NAME</label>
+          <input type="text" id="order-name" placeholder="John Kamau">
+        </div>
+        <div class="form-group">
+          <label>PHONE NUMBER</label>
+          <input type="tel" id="order-phone" placeholder="+254 7XX XXX XXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>EMAIL (optional)</label>
+        <input type="email" id="order-email" placeholder="john@email.com">
+      </div>
+      <div class="form-group">
+        <label>DELIVERY ADDRESS</label>
+        <input type="text" id="order-address" placeholder="Nairobi CBD, Tom Mboya Street...">
+      </div>
+      <div class="form-group">
+        <label>PAYMENT METHOD</label>
+        <select id="order-payment">
+          <option value="M-Pesa">M-Pesa</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Visa / Card">Visa / Card</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>NOTES (optional)</label>
+        <textarea id="order-notes" placeholder="Any special requests or questions..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitOrder()">✅ Confirm Order</button>
+    </div>
+    <div id="order-success" style="display:none">
+      <div class="success-box">
+        <div class="success-icon">🎉</div>
+        <h3>ORDER PLACED!</h3>
+        <p>Thank you! We've received your order and will contact you within 30 minutes to confirm.</p>
+        <div class="order-ref" id="order-ref-display"></div>
+        <a href="https://wa.me/254799307756" target="_blank" class="cta-btn cta-wa" style="justify-content:center;text-decoration:none;">💬 Chat with us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ ADMIN PAGE ════════════════ -->
+<div class="page" id="page-admin">
+  <!-- LOGIN -->
+  <div id="admin-login-screen" class="admin-login">
+    <div class="login-box">
+      <h2>ADMIN LOGIN</h2>
+      <p>Meyre Electronics — Staff Only</p>
+      <div class="form-group">
+        <label>USERNAME</label>
+        <input type="text" id="admin-user" placeholder="admin">
+      </div>
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input type="password" id="admin-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="submit-btn" onclick="adminLogin()">🔓 Login</button>
+      <p style="margin-top:1rem;font-size:.78rem;color:var(--muted);text-align:center;">Default: admin / meyre2025</p>
+      <button onclick="showPage('page-shop')" style="width:100%;margin-top:.8rem;background:transparent;border:1px solid var(--border);color:var(--muted);padding:.6rem;border-radius:8px;cursor:pointer;font-size:.85rem;">← Back to Shop</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h2>MEYRE ADMIN</h2>
+          <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;">Welcome back, Admin</div>
+        </div>
+        <div style="display:flex;gap:.8rem;align-items:center;">
+          <button class="nav-btn btn-order" onclick="showPage('page-shop')">← View Shop</button>
+          <button class="logout-btn" onclick="adminLogout()">Logout</button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat-card"><div class="stat-val" id="stat-products">0</div><div class="stat-label">Total Products</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-orders">0</div><div class="stat-label">Total Orders</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-new-orders">0</div><div class="stat-label">New Orders</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-revenue">KSh 0</div><div class="stat-label">Est. Revenue</div></div>
+      </div>
+
+      <!-- TABS -->
+      <div class="admin-tabs">
+        <button class="atab active" onclick="switchAdminTab('products',this)">📦 Products</button>
+        <button class="atab" onclick="switchAdminTab('orders',this)">🛒 Orders</button>
+      </div>
+
+      <!-- PRODUCTS PANEL -->
+      <div class="admin-panel active" id="panel-products">
+        <div class="admin-toolbar">
+          <h3>ALL PRODUCTS</h3>
+          <button class="add-btn" onclick="openProductForm()">+ Add Product</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="prod-table">
+            <thead><tr>
+              <th>Name</th><th>Brand</th><th>Category</th>
+              <th>Price (KSh)</th><th>Stock</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="admin-prod-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS PANEL -->
+      <div class="admin-panel" id="panel-orders">
+        <div class="admin-toolbar">
+          <h3>ALL ORDERS</h3>
+          <button class="add-btn" style="background:var(--red);" onclick="if(confirm('Clear all completed orders?'))clearDoneOrders()">🗑 Clear Done</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="orders-table">
+            <thead><tr>
+              <th>Ref #</th><th>Customer</th><th>Product</th><th>Phone</th>
+              <th>Payment</th><th>Address</th><th>Status</th><th>Date</th>
+            </tr></thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT FORM MODAL -->
+<div class="overlay" id="product-overlay">
+  <div class="modal">
+    <button class="close-btn" onclick="closeProductForm()">✕</button>
+    <h3 id="prod-form-title">ADD PRODUCT</h3>
+    <p class="modal-sub">Fill in the product details below.</p>
+    <input type="hidden" id="edit-prod-id">
+    <div class="form-row">
+      <div class="form-group">
+        <label>BRAND</label>
+        <input type="text" id="fp-brand" placeholder="e.g. Canon">
+      </div>
+      <div class="form-group">
+        <label>CATEGORY</label>
+        <select id="fp-category">
+          <option value="laptop">Laptop</option>
+          <option value="monitor">Monitor</option>
+          <option value="printer">Printer</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>PRODUCT NAME</label>
+      <input type="text" id="fp-name" placeholder="e.g. Canon PIXMA G3420">
+    </div>
+    <div class="form-group">
+      <label>SPECS / DESCRIPTION</label>
+      <textarea id="fp-specs" placeholder="Print, Scan, Copy | Wi-Fi | MegaTank | A4"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>PRICE (KSh)</label>
+        <input type="number" id="fp-price" placeholder="18000">
+      </div>
+      <div class="form-group">
+        <label>STOCK STATUS</label>
+        <select id="fp-stock">
+          <option value="in">In Stock</option>
+          <option value="out">Out of Stock</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>BADGE (optional)</label>
+        <select id="fp-badge">
+          <option value="">None</option>
+          <option value="deal">HOT DEAL</option>
+          <option value="new">NEW</option>
+          <option value="hot">BEST SELLER</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>EMOJI ICON</label>
+        <input type="text" id="fp-emoji" placeholder="🖨️">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>PRINTER TYPE (if printer)</label>
+      <select id="fp-printer-type">
+        <option value="">N/A</option>
+        <option value="inkjet">Inkjet</option>
+        <option value="laser">Laser</option>
+      </select>
+    </div>
+    <button class="submit-btn" onclick="saveProduct()">💾 Save Product</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   DATABASE (localStorage)
+══════════════════════════════════════ */
+const DB = {
+  getProducts(){ return JSON.parse(localStorage.getItem('meyre_products')||'[]'); },
+  saveProducts(p){ localStorage.setItem('meyre_products', JSON.stringify(p)); },
+  getOrders(){ return JSON.parse(localStorage.getItem('meyre_orders')||'[]'); },
+  saveOrders(o){ localStorage.setItem('meyre_orders', JSON.stringify(o)); },
+};
+
+/* ── SEED default products if empty ── */
+function seedProducts(){
+  if(DB.getProducts().length) return;
+  const defaults=[
+    {id:uid(),brand:'HP',name:'HP 250 G9 Laptop',category:'laptop',specs:'Intel Core i5 | 8GB RAM | 256GB SSD | 15.6" FHD | Windows 11',price:55000,stock:'in',badge:'deal',emoji:'💻',printerType:''},
+    {id:uid(),brand:'DELL',name:'Dell Inspiron 15 3520',category:'laptop',specs:'Intel Core i7 | 16GB RAM | 512GB SSD | 15.6" FHD | Win 11',price:85000,stock:'in',badge:'new',emoji:'💻',printerType:''},
+    {id:uid(),brand:'LENOVO',name:'Lenovo IdeaPad Slim 3',category:'laptop',specs:'Intel Core i3 | 8GB RAM | 256GB SSD | 15.6" | Windows 11',price:42500,stock:'in',badge:'',emoji:'💻',printerType:''},
+    {id:uid(),brand:'HP',name:'HP EliteBook 840 G8',category:'laptop',specs:'Intel Core i5 | 16GB RAM | 512GB SSD | 14" FHD | Business',price:78000,stock:'in',badge:'deal',emoji:'💻',printerType:''},
+    {id:uid(),brand:'DELL',name:'Dell Latitude 3420',category:'laptop',specs:'Intel Core i5 | 8GB RAM | 256GB SSD | 14" | Business',price:62000,stock:'in',badge:'',emoji:'💻',printerType:''},
+    {id:uid(),brand:'LENOVO',name:'Lenovo ThinkPad E15',category:'laptop',specs:'Intel Core i7 | 16GB RAM | 1TB SSD | 15.6" FHD | Professional',price:105000,stock:'in',badge:'new',emoji:'💻',printerType:''},
+    {id:uid(),brand:'LG',name:'LG 24" FHD IPS Monitor',category:'monitor',specs:'1920×1080 | IPS Panel | 75Hz | HDMI + VGA | Eye Care',price:18500,stock:'in',badge:'hot',emoji:'🖥️',printerType:''},
+    {id:uid(),brand:'SAMSUNG',name:'Samsung 27" FHD Monitor',category:'monitor',specs:'1920×1080 | 75Hz | Borderless | HDMI | AMD FreeSync',price:24000,stock:'in',badge:'',emoji:'🖥️',printerType:''},
+    {id:uid(),brand:'DELL',name:'Dell 27" 4K UHD Monitor',category:'monitor',specs:'3840×2160 | IPS | USB-C | HDMI | DisplayPort',price:52000,stock:'in',badge:'new',emoji:'🖥️',printerType:''},
+    {id:uid(),brand:'HP',name:'HP 22" FHD Monitor',category:'monitor',specs:'1920×1080 | 60Hz | VGA + HDMI | Slim Bezel | Tilt Adjustable',price:15500,stock:'in',badge:'',emoji:'🖥️',printerType:''},
+    {id:uid(),brand:'LG',name:'LG 32" QHD Monitor',category:'monitor',specs:'2560×1440 | IPS | 75Hz | HDR10 | HDMI × 2',price:38000,stock:'in',badge:'deal',emoji:'🖥️',printerType:''},
+    {id:uid(),brand:'CANON',name:'Canon PIXMA G3420',category:'printer',specs:'Print, Scan, Copy | Wi-Fi | MegaTank | A4 | 4800×1200 dpi',price:18000,stock:'in',badge:'hot',emoji:'🖨️',printerType:'inkjet'},
+    {id:uid(),brand:'CANON',name:'Canon PIXMA G2420',category:'printer',specs:'Print, Scan, Copy | USB | MegaTank Refillable | A4',price:14500,stock:'in',badge:'',emoji:'🖨️',printerType:'inkjet'},
+    {id:uid(),brand:'CANON',name:'Canon LBP6030 Laser',category:'printer',specs:'Black & White Laser | USB | 18 ppm | Compact Office | A4',price:22000,stock:'in',badge:'new',emoji:'🖨️',printerType:'laser'},
+    {id:uid(),brand:'EPSON',name:'Epson L3250 EcoTank',category:'printer',specs:'Print, Scan, Copy | Wi-Fi | EcoTank | A4 | All-In-One',price:17500,stock:'in',badge:'deal',emoji:'🖨️',printerType:'inkjet'},
+    {id:uid(),brand:'EPSON',name:'Epson L6270 Wi-Fi Duplex',category:'printer',specs:'Print, Scan, Copy | Wi-Fi | Auto Duplex | Fax | Business',price:32000,stock:'in',badge:'',emoji:'🖨️',printerType:'inkjet'},
+    {id:uid(),brand:'EPSON',name:'Epson L8050 Photo Printer',category:'printer',specs:'6-Color Photo | Wi-Fi | Mobile Print | A4 | EcoTank',price:45000,stock:'in',badge:'new',emoji:'🖨️',printerType:'inkjet'},
+    {id:uid(),brand:'CANON',name:'Canon MF113w Laser',category:'printer',specs:'Print, Scan, Copy | Wi-Fi | B&W Laser | 22 ppm',price:28000,stock:'in',badge:'',emoji:'🖨️',printerType:'laser'},
+    {id:uid(),brand:'EPSON',name:'Epson L1300 A3 Printer',category:'printer',specs:'A3 Color Inkjet | EcoTank | 4-Color | USB | High Volume',price:38500,stock:'in',badge:'deal',emoji:'🖨️',printerType:'inkjet'},
+  ];
+  DB.saveProducts(defaults);
+}
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function fmt(n){ return 'KSh '+Number(n).toLocaleString(); }
+
+/* ══════════════════════════════════════
+   RENDER SHOP
+══════════════════════════════════════ */
+function renderShop(){
+  const prods = DB.getProducts();
+  const cats = ['laptop','monitor','printer'];
+  cats.forEach(cat=>{
+    const grid = document.getElementById('grid-'+cat);
+    if(!grid) return;
+    const items = prods.filter(p=>p.category===cat);
+    document.getElementById('cat-count-'+cat).textContent = `→ ${items.length} Model${items.length!==1?'s':''} Available`;
+    if(cat==='printer') renderPrinters(items,'all');
+    else grid.innerHTML = items.map(prodCard).join('');
+  });
+}
+
+function prodCard(p){
+  return `<div class="prod-card">
+    <div class="prod-img">${p.emoji||'📦'}${p.badge?`<div class="pbadge ${p.badge}">${badgeLabel(p.badge)}</div>`:''}
+    </div>
+    <div class="prod-body">
+      <div class="prod-brand">${p.brand}</div>
+      <div class="prod-name">${p.name}</div>
+      <div class="prod-specs">${p.specs}</div>
+      <div class="prod-footer">
+        <div class="prod-price">${fmt(p.price)}</div>
+        ${p.stock==='in'
+          ? `<button class="buy-btn" onclick="openOrderModal('${p.id}')">Buy Now</button>`
+          : `<span class="out-of-stock">OUT OF STOCK</span>`}
+      </div>
+    </div>
+  </div>`;
+}
+function badgeLabel(b){ return b==='deal'?'HOT DEAL':b==='new'?'NEW':b==='hot'?'BEST SELLER':b.toUpperCase(); }
+
+let currentPrinterFilter='all';
+function renderPrinters(items, filter){
+  currentPrinterFilter = filter;
+  const grid = document.getElementById('grid-printer');
+  let filtered = items || DB.getProducts().filter(p=>p.category==='printer');
+  if(filter!=='all'){
+    if(filter==='canon') filtered=filtered.filter(p=>p.brand.toLowerCase()==='canon');
+    else if(filter==='epson') filtered=filtered.filter(p=>p.brand.toLowerCase()==='epson');
+    else filtered=filtered.filter(p=>p.printerType===filter);
+  }
+  grid.innerHTML = filtered.map(prodCard).join('');
+}
+function filterPrinters(f, btn){
+  document.querySelectorAll('#printer-tabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderPrinters(null, f);
+}
+
+/* ══════════════════════════════════════
+   ORDER MODAL
+══════════════════════════════════════ */
+function openOrderModal(productId){
+  const overlay = document.getElementById('order-overlay');
+  document.getElementById('order-form-wrap').style.display='block';
+  document.getElementById('order-success').style.display='none';
+  const sel = document.getElementById('order-product');
+  sel.innerHTML = '<option value="">— Select a product —</option>';
+  DB.getProducts().filter(p=>p.stock==='in').forEach(p=>{
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = `${p.brand} – ${p.name} (${fmt(p.price)})`;
+    sel.appendChild(opt);
+  });
+  if(productId){
+    sel.value = productId;
+    updateSelectedProduct();
+  }
+  sel.onchange = updateSelectedProduct;
+  overlay.classList.add('open');
+}
+function updateSelectedProduct(){
+  const id = document.getElementById('order-product').value;
+  const box = document.getElementById('selected-product-box');
+  if(!id){ box.style.display='none'; return; }
+  const p = DB.getProducts().find(x=>x.id===id);
+  if(!p){ box.style.display='none'; return; }
+  document.getElementById('sp-brand').textContent = p.brand;
+  document.getElementById('sp-name').textContent = p.name;
+  document.getElementById('sp-price').textContent = fmt(p.price);
+  box.style.display='flex';
+}
+function closeOrderModal(){ document.getElementById('order-overlay').classList.remove('open'); }
+
+function submitOrder(){
+  const productId = document.getElementById('order-product').value;
+  const name = document.getElementById('order-name').value.trim();
+  const phone = document.getElementById('order-phone').value.trim();
+  const email = document.getElementById('order-email').value.trim();
+  const address = document.getElementById('order-address').value.trim();
+  const payment = document.getElementById('order-payment').value;
+  const notes = document.getElementById('order-notes').value.trim();
+  if(!productId){ showToast('Please select a product','error'); return; }
+  if(!name){ showToast('Please enter your name','error'); return; }
+  if(!phone){ showToast('Please enter your phone number','error'); return; }
+  if(!address){ showToast('Please enter a delivery address','error'); return; }
+  const p = DB.getProducts().find(x=>x.id===productId);
+  const ref = 'ORD-'+Date.now().toString(36).toUpperCase();
+  const order = { id:uid(), ref, productId, productName:`${p.brand} ${p.name}`, productPrice:p.price,
+    customerName:name, phone, email, address, payment, notes, status:'new',
+    date: new Date().toLocaleString('en-KE',{timeZone:'Africa/Nairobi'}) };
+  const orders = DB.getOrders(); orders.push(order); DB.saveOrders(orders);
+  document.getElementById('order-ref-display').textContent = `Order Ref: ${ref}`;
+  document.getElementById('order-form-wrap').style.display='none';
+  document.getElementById('order-success').style.display='block';
+  // Clear form
+  ['order-product','order-name','order-phone','order-email','order-address','order-notes'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('order-payment').value='M-Pesa';
+  document.getElementById('selected-product-box').style.display='none';
+}
+
+/* ══════════════════════════════════════
+   ADMIN
+══════════════════════════════════════ */
+const ADMIN_USER='admin', ADMIN_PASS='meyre2025';
+function adminLogin(){
+  const u=document.getElementById('admin-user').value;
+  const p=document.getElementById('admin-pass').value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){
+    document.getElementById('admin-login-screen').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    refreshAdmin();
+  } else { showToast('Wrong username or password','error'); }
+}
+function adminLogout(){
+  document.getElementById('admin-login-screen').style.display='flex';
+  document.getElementById('admin-dashboard').style.display='none';
+  document.getElementById('admin-user').value='';
+  document.getElementById('admin-pass').value='';
+  showPage('page-shop');
+}
+
+function refreshAdmin(){
+  const prods = DB.getProducts();
+  const orders = DB.getOrders();
+  document.getElementById('stat-products').textContent = prods.length;
+  document.getElementById('stat-orders').textContent = orders.length;
+  document.getElementById('stat-new-orders').textContent = orders.filter(o=>o.status==='new').length;
+  const rev = orders.reduce((s,o)=>s+Number(o.productPrice||0),0);
+  document.getElementById('stat-revenue').textContent = fmt(rev);
+  renderAdminProducts(prods);
+  renderAdminOrders(orders);
+}
+
+function renderAdminProducts(prods){
+  const tbody = document.getElementById('admin-prod-tbody');
+  if(!prods.length){ tbody.innerHTML='<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:2rem;">No products yet. Add one!</td></tr>'; return; }
+  tbody.innerHTML = prods.map(p=>`
+    <tr>
+      <td>${p.emoji||''} ${p.name}</td>
+      <td><span class="tbl-brand">${p.brand}</span></td>
+      <td style="text-transform:capitalize">${p.category}</td>
+      <td><span class="tbl-price">${fmt(p.price)}</span></td>
+      <td><span class="stock-badge ${p.stock==='in'?'stock-in':'stock-out'}">${p.stock==='in'?'In Stock':'Out of Stock'}</span></td>
+      <td><div class="tbl-actions">
+        <button class="edit-btn" onclick="openProductForm('${p.id}')">✏️ Edit</button>
+        <button class="del-btn" onclick="deleteProduct('${p.id}')">🗑</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function renderAdminOrders(orders){
+  const tbody = document.getElementById('admin-orders-tbody');
+  if(!orders.length){ tbody.innerHTML='<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:2rem;">No orders yet.</td></tr>'; return; }
+  const sorted = [...orders].reverse();
+  tbody.innerHTML = sorted.map(o=>`
+    <tr>
+      <td><span style="font-family:Space Mono,monospace;font-size:.72rem;color:var(--accent)">${o.ref}</span></td>
+      <td><strong>${o.customerName}</strong></td>
+      <td style="font-size:.8rem;">${o.productName}</td>
+      <td><a href="tel:${o.phone}" style="color:var(--blue);text-decoration:none;">${o.phone}</a></td>
+      <td style="font-size:.8rem;">${o.payment}</td>
+      <td style="font-size:.78rem;color:var(--muted);max-width:140px;">${o.address}</td>
+      <td>
+        <select class="status-select" onchange="updateOrderStatus('${o.id}',this.value)">
+          <option value="new" ${o.status==='new'?'selected':''}>🔵 New</option>
+          <option value="processing" ${o.status==='processing'?'selected':''}>🟡 Processing</option>
+          <option value="done" ${o.status==='done'?'selected':''}>🟢 Done</option>
+        </select>
+      </td>
+      <td style="font-size:.75rem;color:var(--muted);">${o.date}</td>
+    </tr>`).join('');
+}
+
+function updateOrderStatus(id, status){
+  const orders = DB.getOrders();
+  const i = orders.findIndex(o=>o.id===id);
+  if(i>-1){ orders[i].status=status; DB.saveOrders(orders); refreshAdmin(); showToast('Order updated'); }
+}
+function clearDoneOrders(){
+  DB.saveOrders(DB.getOrders().filter(o=>o.status!=='done'));
+  refreshAdmin(); showToast('Done orders cleared');
+}
+function deleteProduct(id){
+  if(!confirm('Delete this product?')) return;
+  DB.saveProducts(DB.getProducts().filter(p=>p.id!==id));
+  refreshAdmin(); renderShop(); showToast('Product deleted');
+}
+
+/* ══════════════════════════════════════
+   PRODUCT FORM
+══════════════════════════════════════ */
+function openProductForm(id){
+  document.getElementById('product-overlay').classList.add('open');
+  const fields=['brand','name','specs','price','stock','badge','emoji','printer-type','category'];
+  if(id){
+    const p = DB.getProducts().find(x=>x.id===id);
+    document.getElementById('prod-form-title').textContent='EDIT PRODUCT';
+    document.getElementById('edit-prod-id').value=id;
+    document.getElementById('fp-brand').value=p.brand;
+    document.getElementById('fp-name').value=p.name;
+    document.getElementById('fp-specs').value=p.specs;
+    document.getElementById('fp-price').value=p.price;
+    document.getElementById('fp-stock').value=p.stock;
+    document.getElementById('fp-badge').value=p.badge||'';
+    document.getElementById('fp-emoji').value=p.emoji||'';
+    document.getElementById('fp-printer-type').value=p.printerType||'';
+    document.getElementById('fp-category').value=p.category;
+  } else {
+    document.getElementById('prod-form-title').textContent='ADD PRODUCT';
+    document.getElementById('edit-prod-id').value='';
+    document.getElementById('fp-brand').value='';
+    document.getElementById('fp-name').value='';
+    document.getElementById('fp-specs').value='';
+    document.getElementById('fp-price').value='';
+    document.getElementById('fp-stock').value='in';
+    document.getElementById('fp-badge').value='';
+    document.getElementById('fp-emoji').value='';
+    document.getElementById('fp-printer-type').value='';
+    document.getElementById('fp-category').value='laptop';
+  }
+}
+function closeProductForm(){ document.getElementById('product-overlay').classList.remove('open'); }
+
+function saveProduct(){
+  const id = document.getElementById('edit-prod-id').value;
+  const brand = document.getElementById('fp-brand').value.trim();
+  const name = document.getElementById('fp-name').value.trim();
+  const specs = document.getElementById('fp-specs').value.trim();
+  const price = document.getElementById('fp-price').value;
+  const stock = document.getElementById('fp-stock').value;
+  const badge = document.getElementById('fp-badge').value;
+  const emoji = document.getElementById('fp-emoji').value.trim()||'📦';
+  const printerType = document.getElementById('fp-printer-type').value;
+  const category = document.getElementById('fp-category').value;
+  if(!brand||!name||!price){ showToast('Please fill in all required fields','error'); return; }
+  const prods = DB.getProducts();
+  if(id){
+    const i=prods.findIndex(p=>p.id===id);
+    if(i>-1) prods[i]={...prods[i],brand,name,specs,price:Number(price),stock,badge,emoji,printerType,category};
+  } else {
+    prods.push({id:uid(),brand,name,specs,price:Number(price),stock,badge,emoji,printerType,category});
+  }
+  DB.saveProducts(prods);
+  closeProductForm();
+  refreshAdmin();
+  renderShop();
+  showToast(id?'Product updated!':'Product added!');
+}
+
+/* ══════════════════════════════════════
+   UI HELPERS
+══════════════════════════════════════ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='page-admin') refreshAdmin();
+  window.scrollTo(0,0);
+}
+function switchAdminTab(name, btn){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+}
+function showToast(msg, type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+seedProducts();
+renderShop();
+</script>
+</body>
+</html>
